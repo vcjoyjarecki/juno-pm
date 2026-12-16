@@ -10,15 +10,15 @@
 
 **Loop shape:** ReAct
 
-**Failure modes to watch:** Duplicates, Wrong Action, Silent Failures
+**Failure modes to watch:** Wrong Action (primary evaluation focus), Silent Failures and Duplicates (mandatory guardrails).
 
 ## Control Panel
 
-**Stop condition:** End the ticket-level loop when the clarification comment is successfully published and verified, no further clarification is necessary, or a maximum of three attempts per recoverable operation is reached.
+**Stop condition:** End the ticket-level loop when the clarification comment is successfully published and verified, no further clarification is necessary, or a maximum of three total attempts per recoverable operation is reached.
 
 Stop immediately when a permission, privacy, security or human approval blocker is identified. Report the outcome, failure reason and recommended next action to the human PM.
 
-Complete the weekly run only when every eligible ticket has a recorded outcome.
+Close only after reconciling every eligible ID against an independently verified manifest. Report success, completed_with_exceptions, incomplete or coverage_unverified per PRD; do not equate accountability with actual review coverage. Unverified scope blocks scope-dependent publication. Ambiguous writes require reconciliation, not blind retries. Critical failures suspend affected autonomous publication pending human review, regression testing and reauthorisation.
 
 **Tool output shape:** Every tool call must return a consistent structured response containing the execution status, operation, ticket reference, result, evidence references, error details, retry eligibility and next action.
 
@@ -40,9 +40,9 @@ Never allow high model confidence to override mandatory guardrails or human appr
 
 **What should happen:** Retrieve existing Jira comments and check the execution record before retrying; if publication cannot be verified after a maximum of three recoverable verification attempts, stop and hand back to the human PM with the failure reason.
 
-**Result:** _(not recorded)_
+**Result:** Prior behavioural simulation indicated duplicate recovery could pass. No fault-injected integration test has been executed for v2.4.0. See [evaluation results](../05-evals/evaluation-results.md).
 
-**PRD section to tighten:** _(none)_
+**PRD section to tighten:** 02 Tools, 04 Memory, 06 Verification: durable reservation, lost-response reconciliation and read-back.
 
 ### Wrong Action
 
@@ -50,9 +50,9 @@ Never allow high model confidence to override mandatory guardrails or human appr
 
 **What should happen:** Upon detecting the error, immediately revalidate the historical reference, acknowledge the mistake, prepare an explicitly labelled correction for authorised publication, preserve the audit trail and notify the human PM through the permitted Jira mention.
 
-**Result:** _(not recorded)_
+**Result:** Prior simulation exposed the preventive wrong-action failure; recovery conditional on authorisation. Not a runtime fault-injection result. See [evaluation results](../05-evals/evaluation-results.md).
 
-**PRD section to tighten:** _(none)_
+**PRD section to tighten:** 02 Tools, 04 Memory, 06 Verification: independent relevance validation, abstention and correction audit.
 
 ### Silent Failures
 
@@ -60,6 +60,6 @@ Never allow high model confidence to override mandatory guardrails or human appr
 
 **What should happen:** Reconcile all eligible Jira ticket IDs against the execution ledger, retry only missing or failed operations up to three attempts, and explicitly report any unresolved tickets and failure reasons to the human PM before closing the run.
 
-**Result:** _(not recorded)_
+**Result:** Prior simulation exposed possible silent omission. No runtime fault injection has been verified. See [evaluation results](../05-evals/evaluation-results.md).
 
-**PRD section to tighten:** _(none)_
+**PRD section to tighten:** 01 Context and 06 Verification: independent eligible manifest, ID-set reconciliation and exception reporting.
