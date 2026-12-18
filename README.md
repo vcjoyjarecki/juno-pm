@@ -16,7 +16,7 @@ This repo is my final project for the **AI Product Management Certification**. E
 - **Skill file**, [`01-prompting/skill-file.md`](01-prompting/skill-file.md)
 
 ### M2 · Prototype the Idea Worth Building
-- **Prototype**, [`02-prototype/prototype.md`](02-prototype/prototype.md). Your prototype link and what it demonstrates.
+- **Prototype**, [`02-prototype/prototype.md`](02-prototype/prototype.md). [Interactive intake workspace](02-prototype/juno-demo.html) and [evaluation lab](02-prototype/eval-lab.html).
 
 ### M3 · Write an AI PRD Engineers Can Build from
 - **AI PRD**, [`03-harness-prd/prd.md`](03-harness-prd/prd.md)
@@ -41,7 +41,7 @@ juno-pm/
 ├── 01-prompting/
 │   └── skill-file.md                  ← M1: Juno's skill file (Role/Task/Constraints/Format)
 ├── 02-prototype/
-│   └── prototype.md                   ← M2: prototype link + what it demonstrates
+│   ├── prototype.md                   ← M2: prototype link + what it demonstrates\n│   ├── juno-demo.html                 ← interactive intake simulation\n│   └── eval-lab.html                  ← original evaluation lab
 ├── 03-harness-prd/
 │   └── prd.md                         ← M3: AI PRD specifying all six harness surfaces
 ├── 04-agentic-workflows/
@@ -54,6 +54,6 @@ juno-pm/
 
 ---
 
-**Scope:** certification prototype with prior controlled Jira test evidence. Production controls are specifications, not deployed infrastructure. No scheduler is active. Deployment details must be configured privately; no real customer data or credentials belong here. Current evaluation is a tabletop exercise, pending independent human calibration and runtime fault injection.
+**Scope:** certification prototype with prior controlled Jira test evidence. Production controls are specifications, not deployed infrastructure. No autonomous Juno review scheduler is active. Deployment details must be configured privately; no real customer data or credentials belong here. Current evaluation is a tabletop exercise, pending independent human calibration and runtime fault injection.
 
 _Certification submission, AI Product Management Certification._
